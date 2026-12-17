@@ -107,7 +107,7 @@ GP-Tycoon is a pure-browser vanilla JavaScript (ES6+) project with **no bundler,
    git log -n 5 --oneline
    git status --short
    ```
-2. **Safety Lock (Inviolable):** Never execute `git push`, `git push --force`, `git commit --amend`, `git reset`, `git branch -D`, or push tags without **explicit prior approval** from the user.
+2. **Safety Lock (Inviolable):** Never execute `git push`, `git push --force`, `git commit --amend`, `git reset`, `git branch -D`, `gh pr create`, `gh pr merge`, or push tags without **explicit prior approval** from the user.
 3. Before requesting push approval:
    - Inspect all pending commits to be pushed:
      ```powershell
@@ -125,11 +125,13 @@ GP-Tycoon is a pure-browser vanilla JavaScript (ES6+) project with **no bundler,
 ## 6. PR-First Integration & Post-Merge Cleanup
 
 1. **All integration merges happen via Pull Request on GitHub** (`feat/*`, `fix/*`, `refactor/*`, `docs/*`, `chore/*` -> `new-version`; `new-version` -> `main`; `hotfix/*` -> `main` and back to `new-version`). Do not run local `git merge` to integrate feature or release branches.
-2. After a short-lived branch is pushed (or when `new-version` is ready to promote to `main`), generate a ready-to-paste **GitHub PR Summary** (base/compare branches, PR title, grouped changes, and verification checklist) using the templates in [git_flow.md](./references/git_flow.md).
-3. After the user confirms the PR was merged on GitHub, offer safe local cleanup:
+2. After a short-lived branch is pushed (or when `new-version` is ready to promote to `main`):
+   - **If GitHub CLI (`gh`) is installed and authenticated** (`gh auth status`), offer to create the PR via `gh pr create` and—only after explicit user confirmation—merge it via `gh pr merge <pr> --merge --delete-branch` (see [git_flow.md](./references/git_flow.md) for Windows PowerShell commands).
+   - **If `gh` is unavailable or unauthenticated**, fall back to providing a ready-to-paste **GitHub PR Summary** (base/compare branches, PR title, grouped changes, and verification checklist) using the templates in [git_flow.md](./references/git_flow.md).
+3. After the PR is merged on GitHub (via `gh` or browser), run or offer safe local cleanup:
    ```powershell
    git switch new-version
-   git fetch origin
+   git fetch origin --prune
    git pull --ff-only
    git branch -d <merged-branch>
    ```

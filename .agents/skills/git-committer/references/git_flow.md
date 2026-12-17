@@ -144,7 +144,40 @@ Promote validated changes from `new-version` into production (`main`).
 
 ---
 
-## 5. Optional SemVer Release Tagging (Post-Merge on `main`)
+## 5. GitHub CLI (`gh`) PR Automation
+
+When `gh` is available on the machine, the agent can create and merge Pull Requests directly from PowerShell **after explicit user confirmation**:
+
+1. **Resolve and verify `gh` authentication** (handles sessions where `PATH` was not yet refreshed):
+   ```powershell
+   $gh = if (Get-Command gh -ErrorAction SilentlyContinue) { (Get-Command gh).Source } else { "C:\Program Files\GitHub CLI\gh.exe" }
+   & $gh auth status
+   ```
+2. **Create a PR** (using a PowerShell single-quoted here-string for clean multi-line Markdown bodies):
+   ```powershell
+   $body = @'
+   ## Summary
+   - Describe the change concisely.
+
+   ## Verification
+   - [x] GP-Tycoon sanity checks passed
+   '@
+   $prUrl = & $gh pr create --base new-version --head <branch> --title "<type>: <short summary>" --body $body
+   ```
+3. **Merge a PR and delete the branch** (only after explicit user approval):
+   - Switch to the base branch (e.g., `new-version`) **before** running `gh pr merge --delete-branch` so `gh` does not clash with the checked-out local branch:
+   ```powershell
+   git switch new-version
+   & $gh pr merge $prUrl --merge --delete-branch
+   git fetch origin --prune
+   git pull --ff-only
+   ```
+   - If the local feature branch still exists, delete it safely with `git branch -d <branch>`.
+4. **Fallback:** If `gh` is missing or not logged in (`gh auth status` fails), provide a ready-to-paste PR summary using Section 4 templates instead.
+
+---
+
+## 6. Optional SemVer Release Tagging (Post-Merge on `main`)
 
 After a `new-version` -> `main` release PR is merged on GitHub, you may optionally offer to tag the release on `main` using Semantic Versioning (`vMAJOR.MINOR.PATCH`):
 
