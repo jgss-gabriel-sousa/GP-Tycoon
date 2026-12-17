@@ -1,0 +1,338 @@
+/* 1. Equipe Técnica (#menu-tecnical-team) */
+#menu-tecnical-team {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    width: 100%;
+}
+
+.eng-mini-stats {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    font-size: 11px;
+}
+
+.eng-mini-stats span {
+    background: rgba(0, 0, 0, 0.08);
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* 2. Estratégia & Corridas (#menu-race-strategy) */
+#menu-race-strategy {
+    grid-template-columns: 320px 1fr 1fr;
+    gap: 18px;
+    width: 100%;
+}
+
+.strategy-track-overview {
+    align-items: center;
+    text-align: center;
+}
+
+.track-header-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.track-visual-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.07);
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.track-visual-box h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.track-map-lg {
+    width: 120px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+.strategy-drivers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.strategy-driver-box {
+    background: rgba(0, 0, 0, 0.07);
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.strategy-driver-box h2 {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.strategy-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: start;
+}
+
+.strategy-field label {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+.tire-selector-group {
+    display: flex;
+    gap: 6px;
+}
+
+.tire-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 11px;
+    background: #1a1a1a;
+    color: #fff;
+    opacity: 0.45;
+    border: 2px solid transparent;
+}
+
+.tire-badge.active {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.tire-s { border-color: #ff2a2a; color: #ff6b6b; }
+.tire-m { border-color: #ffd000; color: #ffe066; }
+.tire-h { border-color: #ffffff; color: #ffffff; }
+.tire-w { border-color: #1e90ff; color: #63b3ed; }
+
+.modern-select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.info-note {
+    font-size: 11px;
+    opacity: 0.8;
+    background: rgba(0, 0, 0, 0.06);
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin: 0;
+}
+
+.scrollable-panel {
+    max-height: 440px;
+    overflow-y: auto;
+}
+
+.compact-table th,
+.compact-table td {
+    padding: 6px 8px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.row-highlight-current {
+    background: rgba(255, 215, 0, 0.25);
+    font-weight: 700;
+}
+
+.row-completed {
+    opacity: 0.75;
+}
+
+/* 3. Gestão Financeira (#menu-finances) */
+#menu-finances {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: 100%;
+}
+
+.major-sponsor-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.major-sponsor-banner img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+}
+
+.major-sponsor-banner h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #111;
+}
+
+.major-sponsor-banner p {
+    margin: 0;
+    font-weight: 700;
+    color: #222;
+}
+
+.secondary-sponsors-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.mini-sponsor-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+}
+
+.mini-sponsor-card img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.mini-sponsor-card.empty {
+    opacity: 0.6;
+}
+
+/* 4. Regulamentos & Votações (#menu-regulations) */
+#menu-regulations {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    width: 100%;
+}
+
+.section-subtitle {
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.points-grid-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.pts-pos-badge {
+    background: rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.pts-pos-badge span {
+    font-size: 11px;
+    opacity: 0.8;
+    font-weight: 700;
+}
+
+.pts-pos-badge strong {
+    font-size: 14px;
+    font-family: "F1", sans-serif;
+}
+
+.stars-box {
+    font-size: 16px;
+    color: #f5b014;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+}
+
+.voting-placeholder-box {
+    background: rgba(0, 0, 0, 0.07);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.voting-proposals-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.proposal-item {
+    background: rgba(255, 255, 255, 0.5);
+    color: #1a1a1a;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.proposal-tag {
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--border);
+    color: var(--titles);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+@media (max-width: 1150px) {
+    #menu-tecnical-team,
+    #menu-race-strategy,
+    #menu-finances,
+    #menu-regulations {
+        grid-template-columns: 1fr;
+    }
+    .strategy-drivers-grid {
+        grid-template-columns: 1fr;
+    }
+}
