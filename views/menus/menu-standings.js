@@ -1,120 +1,138 @@
 import { game } from "../../scripts/game.js";
-import { LOC } from "../../scripts/translation.js";
-import { accentsTidy } from "../../scripts/utils.js";
+import { createFlag } from "../components/uiComponents.js";
 
-export function initMenuStandings(){    
+export function initMenuStandings() {
     game.championship.CreateStandings();
 
-    document.querySelector("#menu-container").innerHTML += `
+    const container = document.querySelector("#menu-container");
+    if (!container) return;
+
+    container.insertAdjacentHTML("beforeend", `
     <div class="game-menu" id="menu-standings">
-        <div id="drivers-standings-container"></div>
-        <div id="teams-standings-container"></div>
+        <section id="drivers-standings-container" class="ui-card"></section>
+        <section id="teams-standings-container" class="ui-card"></section>
     </div>
-    `;
+    `);
 }
 
-
-export function updateMenuStandings(){
+export function updateMenuStandings() {
     game.championship.CreateStandings();
 
     const driverStandingsElement = document.querySelector("#drivers-standings-container");
     const teamStandingsElement = document.querySelector("#teams-standings-container");
+    if (!driverStandingsElement || !teamStandingsElement) return;
 
-    let html = `
-    <div id="season-overview">
-        <table>
-            <tr>
-                <th>Pos</th>
-                <th>Piloto</th>
-                <th>País</th>
-                <th>Equipe</th>
-    `;
-
+    let trackHeadersHTML = "";
     game.championship.tracks.forEach(circuit => {
-        html += `<th><img class="country-flag" src="img/flags/${accentsTidy(game.circuits[circuit].country)}.webp"><br>${game.circuits[circuit].abbrev}</th>`;
+        const c = game.circuits[circuit];
+        trackHeadersHTML += `<th>${createFlag(c.country)}<br>${c.abbrev}</th>`;
     });
-    html += "<th>Pts</th></th>";
-                
+
+    let driverRowsHTML = "";
     let pos = 1;
     game.championship.standings.forEach(e => {
-        const team = game.drivers[e[0]].team;
+        const driverName = e[0];
+        const points = e[1];
+        const driverObj = game.drivers[driverName];
+        const teamName = driverObj.team;
+        const teamObj = game.teams[teamName];
 
-        html += `
+        driverRowsHTML += `
         <tr>
-            <td>${pos}</td>
-            <td>${e[0]}</td>
-            <td><img class="country-flag" src="img/flags/${accentsTidy(game.drivers[e[0]].country)}.webp"></td> 
-            <td style="background-color: ${game.teams[team].result_bg_color}; color: ${game.teams[team].result_font_color}">${team}</td>
+            <td>${pos}º</td>
+            <td>${driverName}</td>
+            <td>${createFlag(driverObj.country)}</td> 
+            <td style="background-color: ${teamObj.result_bg_color}; color: ${teamObj.result_font_color}; font-weight: 700;">${teamName}</td>
         `;
 
         game.championship.tracks.forEach(track => {
-            let pos = "Ret";
-            
-            if(game.championship.results[track]){
-                for(let i = 0; i < game.championship.results[track].length; i++) {
-                    if(game.championship.results[track][i] == e[0]){
-                        pos = i+1;
-                        pos = pos.toString();
+            let finishPos = "Ret";
+
+            if (game.championship.results[track]) {
+                for (let i = 0; i < game.championship.results[track].length; i++) {
+                    if (game.championship.results[track][i] === driverName) {
+                        finishPos = (i + 1).toString();
                         break;
                     }
                 }
-                if(pos == "1")          html += `<td class="first-position">${pos}</td>`;
-                else if(pos == "2")     html += `<td class="second-position">${pos}</td>`;
-                else if(pos == "3")     html += `<td class="third-position">${pos}</td>`;
-                else if(pos == "Ret")   html +=  `<td class="retired-position">${pos}</td>`;
-                else if(Number(pos) <= game.championship.pointsSystem.length)    
-                                        html +=  `<td class="scorer-position">${pos}</td>`;
-                else                    html +=  `<td class="non-scorer-position">${pos}</td>`;
-            }
-            else{
-                html += `<td></td>`;
+                if (finishPos === "1") driverRowsHTML += `<td class="first-position">${finishPos}</td>`;
+                else if (finishPos === "2") driverRowsHTML += `<td class="second-position">${finishPos}</td>`;
+                else if (finishPos === "3") driverRowsHTML += `<td class="third-position">${finishPos}</td>`;
+                else if (finishPos === "Ret") driverRowsHTML += `<td class="retired-position">${finishPos}</td>`;
+                else if (Number(finishPos) <= game.championship.pointsSystem.length)
+                    driverRowsHTML += `<td class="scorer-position">${finishPos}</td>`;
+                else driverRowsHTML += `<td class="non-scorer-position">${finishPos}</td>`;
+            } else {
+                driverRowsHTML += `<td></td>`;
             }
         });
 
-        if(pos == 1){
-            html += `<td class="first-position">${e[1]}</td>`;
-        }
-        else if(pos == 2){
-            html += `<td class="second-position">${e[1]}</td>`;
-        }
-        else if(pos == 3){
-            html += `<td class="third-position">${e[1]}</td>`;
-        }
-        else{
-            html += `<td>${e[1]}</td>`;
-        }
+        if (pos === 1) driverRowsHTML += `<td class="first-position">${points}</td>`;
+        else if (pos === 2) driverRowsHTML += `<td class="second-position">${points}</td>`;
+        else if (pos === 3) driverRowsHTML += `<td class="third-position">${points}</td>`;
+        else driverRowsHTML += `<td>${points}</td>`;
 
+        driverRowsHTML += `</tr>`;
         pos++;
     });
-    html += `</table></div>`;
 
-    driverStandingsElement.innerHTML = html;
+    driverStandingsElement.innerHTML = `
+        <header class="ui-card-header"><h1>Campeonato de Pilotos (${game.year})</h1></header>
+        <div id="season-overview" class="card-body scrollable-x">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Piloto</th>
+                        <th>País</th>
+                        <th>Equipe</th>
+                        ${trackHeadersHTML}
+                        <th>Pts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${driverRowsHTML}
+                </tbody>
+            </table>
+        </div>
+    `;
 
-    html = `<table id="team-standings">
-                <tr>
-                    <th>Pos</th>
-                    <th>Equipe</th>
-                    <th>País</th>
-                    <th>Motor</th>
-                    <th>Pontos</th>
-                    <th>Vitórias</th>
-                    <th>Pódios</th>
-                </tr>`;
-                
+    let teamRowsHTML = "";
     pos = 1;
     game.championship.teamStandings.forEach(e => {
-        html += `
+        const teamName = e[0];
+        const teamObj = game.teams[teamName];
+        teamRowsHTML += `
         <tr>
             <td>${pos++}º</td>  
-            <td style="background-color: ${game.teams[e[0]].result_bg_color}; color: ${game.teams[e[0]].result_font_color}">${e[0]}</td>
-            <td><img class="country-flag" src="img/flags/${accentsTidy(game.teams[e[0]].country)}.webp"></td>  
-            <td>${game.teams[e[0]].engine}</td>
-            <td>${e[1]}</td>
+            <td style="background-color: ${teamObj.result_bg_color}; color: ${teamObj.result_font_color}; font-weight: 700;">${teamName}</td>
+            <td>${createFlag(teamObj.country)}</td>  
+            <td>${teamObj.engine}</td>
+            <td><strong>${e[1]}</strong></td>
             <td>${e[2]}</td>
             <td>${e[3]}</td>
         </tr>`;
     });
-    html += `</table>`;
 
-    teamStandingsElement.innerHTML = html;
+    teamStandingsElement.innerHTML = `
+        <header class="ui-card-header"><h1>Campeonato de Construtores (${game.year})</h1></header>
+        <div class="card-body">
+            <table id="team-standings">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Equipe</th>
+                        <th>País</th>
+                        <th>Motor</th>
+                        <th>Pontos</th>
+                        <th>Vitórias</th>
+                        <th>Pódios</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${teamRowsHTML}
+                </tbody>
+            </table>
+        </div>
+    `;
 }

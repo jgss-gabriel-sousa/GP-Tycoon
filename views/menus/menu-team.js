@@ -1,30 +1,43 @@
 import { game } from "../../scripts/game.js";
 import { LOC } from "../../scripts/translation.js";
-import { starsRating, UpdateDataInfo } from "../../scripts/ui.js";
+import { starsRating } from "../../scripts/ui.js";
 import { accentsTidy, NumberF } from "../../scripts/utils.js";
+import { createFlag, createStatBarRow } from "../components/uiComponents.js";
 
-export function initMenuTeam(){
-    document.querySelector("#menu-container").innerHTML += `
+function getCareerStage(driver) {
+    if (driver.age < driver.careerPeak - 1 && driver.experience < 5) return "Novato";
+    if (driver.age < driver.careerPeak - 1) return "Em Ascensão";
+    if (driver.age <= driver.careerPeak + 1) return "Ápice";
+    return "Veterano";
+}
+
+export function initMenuTeam() {
+    const container = document.querySelector("#menu-container");
+    if (!container) return;
+
+    container.insertAdjacentHTML("beforeend", `
     <div class="game-menu" id="menu-team">
         <div id="sidebar-infos">
-
-            <div id="info">    
-                <h1 id="year"></h1>
-                <div id="team">
-                    <div>
+            <section id="info" class="ui-card">    
+                <header class="ui-card-header"><h1 id="year"></h1></header>
+                <div id="team" class="card-body">
+                    <div class="team-brand-box">
                         <img id="team-logo" class="logo" alt="Team Logo">
-                        <h1 id="name"></h1>
+                        <h2 id="name" class="team-title-badge"></h2>
                     </div>
-                    <div id="reputation" class="no-select"></div>
-                    <div id="money" class="view-financial-report no-select"></div>
-                    <div id="supporters" class="no-select"><p></p></div>
+                    <div id="reputation" class="no-select team-stat-pill" title="Reputação da Equipe"></div>
+                    <div id="money" class="view-financial-report no-select team-stat-pill" title="Relatório Financeiro"></div>
+                    <div id="supporters" class="no-select team-stat-pill" title="Torcedores"></div>
                 </div>
-            </div>
-            <div id="next-race">
-                <h1>Próxima Corrida</h1>
-                <div id="next-race-name"></div>
-                <button id="btn-play"><span>Continuar</span></button>
-            </div>
+            </section>
+
+            <section id="next-race" class="ui-card">
+                <header class="ui-card-header"><h1>Próxima Corrida</h1></header>
+                <div id="next-race-name" class="card-body"></div>
+                <footer class="card-footer-actions">
+                    <button type="button" id="btn-play"><span>Ir para Corrida 🏁</span></button>
+                </footer>
+            </section>
         </div>
 
         <div id="drivers-section">
@@ -34,214 +47,193 @@ export function initMenuTeam(){
             </div>
         </div>
 
-        
-        <div id="menu-buttons">
-            <button id="btn-save-game"><img src="./img/ui/save.png"> Salvar Jogo</button>
-            <button id="btn-options"><img src="./img/ui/settings.png"> Opções</button>
-        </div>
+        <section id="menu-buttons" class="ui-card">
+            <header class="ui-card-header"><h1>Central & Ações</h1></header>
+            <div class="quick-actions-list card-body">
+                <button type="button" class="market"><img src="./img/ui/market.png"> Mercado de Pilotos</button>
+                <button type="button" id="btn-news"><img src="./img/ui/news.png"> Notícias <span class="no-news">0</span></button>
+                <button type="button" id="btn-historic"><img src="./img/ui/past.png"> Histórico de Campeões</button>
+                <hr class="menu-divider">
+                <button type="button" id="btn-save-game"><img src="./img/ui/save.png"> Salvar Jogo</button>
+                <button type="button" id="btn-quick-options"><img src="./img/ui/settings.png"> Opções</button>
+            </div>
+        </section>
     </div>
-    `
+    `);
 }
 
-
-export function updateMenuTeam(){
+export function updateMenuTeam() {
     genPrincipalDriversHTML();
     genSecondaryDriversHTML();
-    //genCarHTML();
     genTeamInfosHTML();
     genNextRaceHTML();
+    updateNewsBadge();
 }
 
-
-function genNextRaceHTML(){
-    if(game.championship.actualRound <= game.championship.tracks.length){
-        const nextRace = game.championship.tracks[game.championship.actualRound-1];
-        let trackStyle;
-
-        if(game.circuits[nextRace].straights > 60) trackStyle = "Retas";
-        else if(game.circuits[nextRace].straights < 40) trackStyle = "Curvas";
-        else trackStyle = "Equilibrado";
-
-        document.querySelector("#next-race-name").innerHTML = `
-        <h2><img class="country-flag" src="img/flags/${accentsTidy(game.circuits[nextRace].country)}.webp">GP ${nextRace}</h2>
-        <img id="next-race-track-img" src="img/ui/tracks/${game.circuits[nextRace].circuit.toLowerCase()}.png" width="70px">
-        <h2>${game.circuits[nextRace].circuit}</h2><small>${trackStyle}</small>`;
+function updateNewsBadge() {
+    const badge = document.querySelector("#btn-news span");
+    if (!badge) return;
+    let newNews = 0;
+    if (game.news) {
+        game.news.forEach(e => {
+            if (!e.viewed) newNews++;
+        });
     }
-    else{
-        document.querySelector("#next-race-name").innerHTML = `Resumo da Temporada`;
+    badge.innerHTML = newNews;
+    badge.classList.toggle("no-news", newNews === 0);
+}
+
+function genNextRaceHTML() {
+    const el = document.querySelector("#next-race-name");
+    if (!el) return;
+
+    if (game.championship.actualRound <= game.championship.tracks.length) {
+        const nextRace = game.championship.tracks[game.championship.actualRound - 1];
+        const circuit = game.circuits[nextRace];
+        let trackStyle = "Equilibrado";
+
+        if (circuit.straights > 60) trackStyle = "Retas";
+        else if (circuit.straights < 40) trackStyle = "Curvas";
+
+        el.innerHTML = `
+            <h2>${createFlag(circuit.country)} GP ${nextRace}</h2>
+            <img id="next-race-track-img" src="img/ui/tracks/${circuit.circuit.toLowerCase()}.png" alt="${circuit.circuit}">
+            <h2>${circuit.circuit}</h2>
+            <small class="badge-pill">${trackStyle} • ${circuit.laps} voltas</small>
+        `;
+    } else {
+        el.innerHTML = `<p class="empty-state">Resumo da Temporada</p>`;
     }
 }
 
+function genTeamInfosHTML() {
+    const team = game.teams[game.team];
+    if (!team) return;
 
-function genTeamInfosHTML(){
-    const teams = game.teams;
-    const team = teams[game.team];
+    const logoEl = document.querySelector("#team-logo");
+    if (logoEl) logoEl.src = `./img/teams/${game.team}.png`;
 
-    document.querySelector("#team-logo").src = "./img/teams/"+game.team+".png";
+    const yearEl = document.querySelector("#year");
+    if (yearEl) yearEl.innerText = `Temporada ${game.year}`;
 
-    document.querySelector("#year").innerText = `${game.year}`;
-    document.querySelector("#name").innerHTML = `<img class="country-flag" src="img/flags/${accentsTidy(team.country)}.webp"> ${game.team}`;
-    document.querySelector("#money").innerHTML = `<p><img class="icon" src="img/ui/money.png"> ${NumberF(team.cash * 1000,"ext",0)}</p>`;
-    document.querySelector("#supporters").innerHTML = `<p><img class="icon" src="img/ui/supporters.png"> ${NumberF(team.supporters * 1000000,"ext-short",0)}</p>`;
-    document.querySelector("#reputation").innerHTML = starsRating(team.reputation);
+    const nameEl = document.querySelector("#name");
+    if (nameEl) nameEl.innerHTML = `${createFlag(team.country)} <span>${game.team}</span>`;
+
+    const moneyEl = document.querySelector("#money");
+    if (moneyEl) moneyEl.innerHTML = `<p><img class="icon" src="img/ui/money.png"> ${NumberF(team.cash * 1000, "ext", 0)}</p>`;
+
+    const supportersEl = document.querySelector("#supporters");
+    if (supportersEl) supportersEl.innerHTML = `<p><img class="icon" src="img/ui/supporters.png"> ${NumberF(team.supporters * 1000000, "ext-short", 0)}</p>`;
+
+    const repEl = document.querySelector("#reputation");
+    if (repEl) repEl.innerHTML = starsRating(team.reputation);
 }
 
+function renderPrincipalDriverCard(driver, index) {
+    const title = index === 0 ? (LOC("1st_driver") || "1º Piloto") : (LOC("2nd_driver") || "2º Piloto");
+    const speedLabel = LOC("speed") || "Velocidade";
+    const isExpiring = driver.contractRemainingYears === 0 && driver.newTeam === "";
+
+    return `
+    <article class="driver-card ui-card">
+        <header class="ui-card-header"><h1>${title}</h1></header>
+        <div class="card-body driver-card-body">
+            <img class="driver-card-portrait" src="img/drivers/${driver.image}.webp" onerror="this.onerror=null;this.src='img/drivers/generic.webp';" alt="${driver.name}">
+            <button type="button" class="btn-driver-name view-driver" value="${driver.name}">
+                ${createFlag(driver.country)} <span>${driver.name}</span>
+            </button>
+            <table class="bars-table">
+                <tbody>
+                    ${createStatBarRow(`${speedLabel}:`, driver.speed)}
+                    ${createStatBarRow("Ritmo:", driver.pace)}
+                    ${createStatBarRow("Constância:", driver.constancy)}
+                    ${createStatBarRow("Experiência:", driver.experience)}
+                    <tr>
+                        <td class="stat-row-label">Condição:</td>
+                        <td class="stat-row-value"><span class="badge-pill">${getCareerStage(driver)}</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            ${isExpiring ? `<div class="contract-warning-pill">Contrato encerrando</div>` : ""}
+        </div>
+    </article>
+    `;
+}
 
 function genPrincipalDriversHTML() {
     const el = document.querySelector("#principal-drivers");
     const team = game.teams[game.team];
+    if (!el || !team) return;
+
     let html = "";
-
-    const getCareerStage = (driver) => {
-        if (driver.age < driver.careerPeak - 1 && driver.experience < 5) return "Novato";
-        if (driver.age < driver.careerPeak - 1) return "Em Ascensão";
-        if (driver.age <= driver.careerPeak + 1) return "Ápice";
-        return "Veterano";
-    };
-
-    const renderDriverSectionTitle = (index) => {
-        switch (index) {
-            case 0: return LOC("1st_driver");
-            case 1: return LOC("2nd_driver");
-            default: return "";
-        }
-    };
-
-    const renderStatsTable = (driver, extraRow = "") => {
-        return `
-            <table class="bars-table">
-                <tr>
-                    <td>${LOC("speed")}:</td>
-                    <td>
-                        <div class="progress-bar-background">
-                            <div class="progress-bar" style="width:${driver.speed}%;"><span>${driver.speed}%</span></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Ritmo:</td>
-                    <td>
-                        <div class="progress-bar-background">
-                            <div class="progress-bar" style="width:${driver.pace}%;"><span>${driver.pace}%</span></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Constância:</td>
-                    <td>
-                        <div class="progress-bar-background">
-                            <div class="progress-bar" style="width:${driver.constancy}%;"><span>${driver.constancy}%</span></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Experiência:</td>
-                    <td>
-                        <div class="progress-bar-background">
-                            <div class="progress-bar" style="width:${driver.experience}%;"><span>${driver.experience}%</span></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Condição:</td>
-                    <td class="no-border">${getCareerStage(driver)}</td>
-                </tr>
-                ${extraRow}
-            </table>
-        `;
-    };
-
-    const renderDriverCard = (driver, index) => {
-        return `
-        <div class="driver-card">
-            <h1>${renderDriverSectionTitle(index)}</h1>
-            <img class="driver-card-portrait" src="img/drivers/${driver.image}.webp" onerror="this.onerror=null;this.src='img/drivers/generic.webp';">
-            <button class="btn-driver-name view-driver" value="${driver.name}">
-                <img class="country-flag" src="img/flags/${accentsTidy(driver.country)}.webp"> ${driver.name}
-            </button>
-            ${renderStatsTable(driver)}
-            ${driver.contractRemainingYears === 0 && driver.newTeam === "" ? "<p>Contrato encerrando</p>" : ""}
-        </div>`;
-    };
-
-    // Pilotos principais
     [team.driver1, team.driver2].forEach((id, index) => {
         const driver = game.drivers[id];
-        html += renderDriverCard(driver, index);
+        if (driver) {
+            html += renderPrincipalDriverCard(driver, index);
+        }
     });
-    
+
     el.innerHTML = html;
 }
-
 
 function genSecondaryDriversHTML() {
     const el = document.querySelector("#test-drivers-container");
     const team = game.teams[game.team];
-    let html = "";
+    if (!el || !team) return;
 
-    const getCareerStage = (driver) => {
-        if (driver.age < driver.careerPeak - 1 && driver.experience < 5) return "Novato";
-        if (driver.age < driver.careerPeak - 1) return "Em Ascensão";
-        if (driver.age <= driver.careerPeak + 1) return "Ápice";
-        return "Veterano";
-    };
-
-    // Piloto de testes
     const testDriver = game.drivers[team.test_driver];
-    const testAbility = Math.round((testDriver.speed + testDriver.pace) / 2);
+    const testAbility = testDriver ? Math.round((testDriver.speed + testDriver.pace) / 2) : 0;
+    const testTitle = LOC("test_driver") || "Piloto de Testes";
+
+    let html = "";
+    if (testDriver) {
+        html += `
+        <article id="test-driver" class="driver-card ui-card">
+            <header class="ui-card-header"><h1>${testTitle}</h1></header>
+            <div class="card-body driver-card-body">
+                <img class="driver-card-portrait" src="img/drivers/${testDriver.image}.webp" onerror="this.onerror=null;this.src='img/drivers/generic.webp';" alt="${testDriver.name}">
+                <button type="button" class="btn-driver-name view-driver" value="${testDriver.name}">
+                    ${createFlag(testDriver.country)} <span>${testDriver.name}</span>
+                </button>
+                <table class="bars-table">
+                    <tbody>
+                        ${createStatBarRow("Hab. Média:", testAbility)}
+                        ${createStatBarRow("Constância:", testDriver.constancy)}
+                        ${createStatBarRow("Experiência:", testDriver.experience)}
+                        <tr>
+                            <td class="stat-row-label">Condição:</td>
+                            <td class="stat-row-value"><span class="badge-pill">${getCareerStage(testDriver)}</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+        `;
+    }
+
+    let academyButtonsHTML = "";
+    if (!team.driversAcademy || team.driversAcademy.length === 0) {
+        academyButtonsHTML = `<p class="empty-state">Nenhum piloto na academia</p>`;
+    } else {
+        team.driversAcademy.forEach(id => {
+            const driver = game.drivers[id];
+            if (!driver) return;
+            academyButtonsHTML += `
+                <button type="button" class="btn-driver-name view-driver" value="${driver.name}">
+                    ${createFlag(driver.country)} <span>${driver.name}</span>
+                </button>
+            `;
+        });
+    }
 
     html += `
-        <div id="test-driver" class="driver-card">
-            <h1>${LOC("test_driver")}</h1>
-            <img class="driver-card-portrait" src="img/drivers/${testDriver.image}.webp" onerror="this.onerror=null;this.src='img/drivers/generic.webp';">
-            <button class="btn-driver-name view-driver" value="${testDriver.name}">
-                <img class="country-flag" src="img/flags/${accentsTidy(testDriver.country)}.webp"> ${testDriver.name}
-            </button>
-            <table class="bars-table">
-                <tr>
-                    <td>Hab. Média:</td>
-                    <td>
-                        <div class="progress-bar-background">
-                            <div class="progress-bar" style="width:${testAbility}%;"><span>${testAbility}%</span></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Constância:</td>
-                    <td>
-                        <div class="progress-bar-background">
-                            <div class="progress-bar" style="width:${testDriver.constancy}%;"><span>${testDriver.constancy}%</span></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Experiência:</td>
-                    <td>
-                        <div class="progress-bar-background">
-                            <div class="progress-bar" style="width:${testDriver.experience}%;"><span>${testDriver.experience}%</span></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Condição:</td>
-                    <td class="no-border">${getCareerStage(testDriver)}</td>
-                </tr>
-            </table>
-        </div>
+        <article id="academy-drivers" class="driver-card ui-card">
+            <header class="ui-card-header"><h1>Academia de Pilotos (${team.driversAcademy ? team.driversAcademy.length : 0})</h1></header>
+            <div class="card-body academy-drivers-list">
+                ${academyButtonsHTML}
+            </div>
+        </article>
     `;
-
-    // Academia de pilotos
-    html += `<div id="academy-drivers" class="driver-card"><h1>Academia de Pilotos</h1>`;
-    team.driversAcademy.forEach(id => {
-        const driver = game.drivers[id];
-        html += `
-            <button class="btn-driver-name view-driver" value="${driver.name}">
-                <img class="country-flag" src="img/flags/${accentsTidy(driver.country)}.webp"> ${driver.name}
-            </button>
-        `;
-    });
-    html += `</div>`;
 
     el.innerHTML = html;
 }
-
