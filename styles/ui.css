@@ -6,51 +6,64 @@
 #view-driver {
     display: flex;
     align-items: flex-start;
+    gap: 16px;
     height: 100%;
+    padding: 8px;
 }
 #view-driver table{
-    min-width: 300px;
+    min-width: 280px;
     border-collapse: collapse;
-    border: 2px solid #222;
+    border: 1px solid #d0d4d9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 #view-driver th{
-    padding: 10px;
+    padding: 10px 12px;
     height: 0;
     font-family: "F1";
-    background-color: #5c5c5c;
-    color: #f5f5f5;
-    border: 2px solid #222;
+    background-color: var(--border);
+    color: var(--titles);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
 }
 #view-driver h2{
     margin: 0;
 }
 #view-driver-driver-img {
-    border: 2px solid #333;
-    height: 400px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    height: 360px;
+    object-fit: cover;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 #view-driver td {
     text-align: start;
-    padding: 5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #eef0f3;
 }
 #view-driver td:first-child {
     text-align: end;
     font-weight: bold;
     white-space: nowrap;
+    color: #444;
 }
 #view-driver-contract td{
-    font-size: 14px;
+    font-size: 13px;
 }
 #view-driver-contract th{
-    font-size: 14px;
+    font-size: 13px;
 }
 #view-eng {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 12px;
 }
 #view-eng > div{
     display: flex;
     flex-direction: column;
+    gap: 10px;
 }
 #view-eng tr{
     padding: 2px;
@@ -60,20 +73,28 @@
     border-collapse: collapse;
     display: flex;
     flex-direction: row;
+    gap: 10px;
 }
 #eng-stats > div{
-    margin-bottom: 10px;
-    padding: 5px;
-    width: 120px;
-    font-size: 14px;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+    width: 130px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #ffffff;
+    border: 1px solid #d0d4d9;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 #eng-stats > div h1{
-    margin-bottom: 2px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    font-size: 18px;
 }
 #eng-stats h1{
     margin: 0;
-    background-color: #333;
-    color: #f5f5f5;
+    background-color: var(--border);
+    color: var(--titles);
 }
 #eng-stats td{
     border: 1px solid black;
@@ -171,45 +192,61 @@
 
 #employees-actions div button {
     margin: 5px;
-    width: 100px;
-    background-color: #a49ee6;
+    width: 115px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #fff;
+    border: none;
+    background-color: #3f51b5;
 }
 #employees-actions div button:last-child {
-    background-color: #e69298;
+    background-color: #d32f2f;
 }
 
 #select-team {
-    padding: 1em;
-    margin: 2em;
-    font-size: 16px;
+    padding: 0.75em 1em;
+    margin: 1.5em;
+    font-size: 15px;
     min-width: 15em;
+    border-radius: 8px;
+    border: 1px solid #bbb;
 }
 
 #game-options {
     display: flex;
     flex-direction: column;
-    font-size: 12px;
+    gap: 8px;
+    font-size: 13px;
+    padding: 8px;
 }
 #game-options div{
-    padding: 5px 0px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     width: 100%;
+    background: #ffffff;
+    border: 1px solid #e0e3e8;
+    border-radius: 8px;
 }
 
 #select-engine{
     border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
 }
 #select-engine th{
-    background-color: #333;
-    border: 1px solid #5c5c5c;
-    color: #f5f5f5;
-    padding: 5px;
+    background-color: var(--border);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    color: var(--titles);
+    padding: 8px 12px;
 }
 #select-engine td{
-    border: 1px solid #5c5c5c;
-    padding: 5px;
-    min-width: 75px;
+    border: 1px solid #d0d4d9;
+    padding: 8px 12px;
+    min-width: 85px;
 }
 #select-engine button{
     margin: 0;
@@ -223,19 +260,26 @@
 #market table, #market-eng table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 5px;
+    margin-top: 8px;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 #market td, #market-eng td {
     font-size: 12px;
-    border: #777 1px solid;
-    padding: 5px;
+    border: #e0e3e8 1px solid;
+    padding: 7px 10px;
 }
 #market th, #market-eng th {
-    font-size: 16px;
-    border-bottom: #555 1px solid;
+    font-size: 13px;
+    padding: 8px 10px;
+    background-color: #16181f;
+    color: #f8f9fa;
+    border-bottom: #333 1px solid;
 }
 #market tr:nth-child(even), #market-eng tr:nth-child(even) {
-    background-color: #f5f5f5ad;
+    background-color: #f4f6f8;
 }
 #market button, #market-eng button {
     margin: 0;
@@ -249,18 +293,18 @@
 #market td:nth-child(2) {
     text-align: start;
     border-left: transparent;
+    font-weight: 600;
 }
 #market tr:hover, #market-eng tr:hover{
     cursor: pointer;
     font-weight: bold;
-    text-decoration: underline;
-    background-color: #ffff99;
+    background-color: #fff6b3;
 }
 #market tr:hover:first-child:hover, #market-eng tr:first-child:hover{
     cursor: default;
     font-weight: bold;
     text-decoration: none;
-    background-color: transparent;
+    background-color: #16181f;
 }
 
 #negotiate-market{
