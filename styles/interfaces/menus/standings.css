@@ -1,132 +1,150 @@
 #menu-standings {
-    width: 100vw;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    width: 100%;
+}
+
+#drivers-standings-container,
+#teams-standings-container {
+    width: 100%;
+}
+
+.scrollable-x {
     overflow-x: auto;
+    width: 100%;
 }
 
-#drivers-standings-container {
-    margin-right: 0.5em;
-}
-
-#season-overview table{
+#season-overview table {
+    width: 100%;
     color: #202122;
     border-collapse: collapse;
     border: 1px solid #222;
     background-color: #f8f9fa;
     text-align: center;
     font-size: 12px;
+    border-radius: 6px;
+    overflow: hidden;
 }
-#season-overview td{
-    border: 1px solid #cbcbcc;
-    border-bottom: 1px solid #888;
-    padding: 0.2em 0.4em;
+
+#season-overview td {
+    border: 1px solid #d0d4d9;
+    padding: 4px 6px;
     white-space: nowrap;
 }
-#season-overview th{
-    background-color: #101014;
+
+#season-overview th {
+    background-color: #121318;
     color: #f8f9fa;
-    border: 1px solid #222;
-    padding: 0.1em 0.2em;
+    border: 1px solid #2b2d38;
+    padding: 5px 4px;
     white-space: nowrap;
-    max-width: 35px;
+    font-size: 11px;
 }
-#season-overview td:nth-child(2){
+
+#season-overview td:nth-child(2) {
+    font-weight: 700;
+    text-align: start;
+    padding-left: 8px;
+}
+
+#season-overview tr:hover {
+    filter: brightness(0.95);
     font-weight: bold;
-}
-#season-overview tr:hover{
-    background-color: #ffff99;
-    font-weight: bold;
-}
-#season-overview td:nth-child(2){
-    max-width: fit-content;
 }
 
 #season-overview td:first-child,
-#season-overview td:last-child
-{
-    background-color: #eaecf0;
-    background-color: #101014;
+#season-overview td:last-child {
+    background-color: #121318;
     color: #f8f9fa;
-    border: 1px solid #222;
+    border: 1px solid #2b2d38;
     text-align: center;
+    font-weight: 700;
 }
 
 #season-overview .country-flag,
-#team-standings .country-flag 
-{
+#team-standings .country-flag {
     width: 20px;
-    height: 13.3px;
+    height: 13.5px;
 }
 
 .first-position {
-    background-color: #FFFFBF;
+    background-color: #ffe066 !important;
+    color: #111 !important;
+    font-weight: 700;
 }
 .second-position {
-    background-color: #DFDFDF;
+    background-color: #e2e6ea !important;
+    color: #111 !important;
+    font-weight: 700;
 }
 .third-position {
-    background-color: #FFDF9F;
+    background-color: #f5c28b !important;
+    color: #111 !important;
+    font-weight: 700;
 }
 .scorer-position {
-    background-color: #DFFFDF;
+    background-color: #c3f0c8;
 }
 .non-scorer-position {
-    background-color: #CFCFFF;
+    background-color: #d8dcff;
 }
 .retired-position {
-    background-color: #EFCFFF;
+    background-color: #f5ccf5;
+    color: #7a1c7a;
 }
 
-
-#team-standings{
+#team-standings {
+    width: 100%;
     border-collapse: collapse;
     background-color: #f8f9fa;
     color: #202122;
     text-align: center;
     font-size: 12px;
+    border-radius: 6px;
+    overflow: hidden;
 }
-#team-standings th{
-    background-color: #101014;
+
+#team-standings th {
+    background-color: #121318;
     color: #eaecf0;
-    border: 1px solid #222;
-    padding: 0.2em 0.4em;
+    border: 1px solid #2b2d38;
+    padding: 7px 10px;
     white-space: nowrap;
 }
-#team-standings tr{
-    border-top: 1px solid #3c4043;
+
+#team-standings tr {
+    border-top: 1px solid #d0d4d9;
 }
-#team-standings tr:nth-child(even){
-    background-color: #f0f0f0;
+
+#team-standings tr:nth-child(even) {
+    background-color: #eef0f3;
 }
-#team-standings td{
-    border: 1px solid #222;
-    padding: 0.2em 0.4em;
-    max-width: 100px;
+
+#team-standings td {
+    border: 1px solid #d0d4d9;
+    padding: 6px 10px;
 }
-#team-standings tr:hover{
-    background-color: #ffff99;
+
+#team-standings tr:hover {
+    background-color: #fff8cc;
     font-weight: bold;
 }
-#team-standings td:first-child{
-    background-color: #101014;
+
+#team-standings td:first-child {
+    background-color: #121318;
     color: #eaecf0;
-    max-width: 50px;
-    padding: 0.2em;
+    width: 55px;
     font-weight: bold;
 }
-#team-standings td:nth-child(2){
+
+#team-standings td:nth-child(2) {
     font-weight: bold;
     text-align: center;
 }
-#team-standings td:nth-child(3){
-    max-width: 50px;
-    padding: 0.2em;
-}
 
 @media (max-width: 1550px) {
-    #season-overview table {
-        font-size: 10px;
-    }
+    #season-overview table,
     #team-standings {
-        font-size: 10px;
+        font-size: 11px;
     }
 }

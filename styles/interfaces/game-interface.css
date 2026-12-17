@@ -5,69 +5,92 @@
     display: flex;
     flex-direction: column;
     color: var(--text);
-    align-items: flex-start;
+    align-items: stretch;
     display: none;
-    height: 100%;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
 }
 
 #topbar-buttons {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
     width: 100%;
-    justify-content: space-evenly;
-    align-items: baseline;
+    padding: 8px 16px;
+    background: rgba(12, 13, 18, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    z-index: 100;
+    flex-wrap: nowrap;
+    overflow-x: auto;
 }
+
 #topbar-buttons button {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1em;
+    gap: 7px;
+    margin: 0;
     cursor: pointer;
-    box-shadow: 0px 0px transparent;
+    box-shadow: none;
     font-size: 12px;
-    background-color: transparent;
-    color: white;
-    border-radius: 0;
-    border-color: transparent;
-    padding: 4px;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.78);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 3px solid transparent;
+    padding: 8px 14px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
 }
-#topbar-buttons button:hover{
-    font-weight: bolder;
-    border-color: var(--border);
-    background-color: #e5e5e531;
-    cursor: pointer;
-    filter: drop-shadow(10px 10px 2px rgba(--border , 0.5));
+
+#topbar-buttons button:hover {
+    font-weight: 700;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+    border-bottom-color: var(--border);
+    transform: translateY(-1px);
+    filter: none;
 }
-.topbar-active{
-    font-weight: bolder !important;
-    border-color: var(--border) !important;
-    border-top: 0;
-    border-left: 0;
-    border-right: 0;
-    border-bottom-width: 2px;
+
+.topbar-active {
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    border-bottom: 3px solid var(--border) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
 }
+
 #topbar-buttons button img {
     filter: invert(100%);
-    margin: 0 4px 0 0;
-    width: 18px;
-}
-#topbar-buttons button:first-child img{
     margin: 0;
-    filter: invert(0%);
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    opacity: 0.9;
 }
-#topbar-buttons button:first-child{
-    border: 1px solid black;
-    border-radius: 5px;
-    background-color: #c5c5c5;
-    padding: 5px;
-    margin: 3px;
-    transition: background-color 0.25s;
+
+#topbar-buttons button:first-child {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 8px 10px;
+    margin-right: 4px;
 }
+
+#topbar-buttons button:first-child img {
+    margin: 0;
+    filter: invert(100%);
+}
+
 #topbar-buttons button:first-child:hover {
-	background-color: #ddd;
-    font-weight: bold;
-    cursor: pointer;
-    filter: drop-shadow(0px 0px 2px black);
+    background-color: rgba(255, 255, 255, 0.22);
 }
 
 .interface {

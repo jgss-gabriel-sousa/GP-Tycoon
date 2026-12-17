@@ -60,8 +60,8 @@ export function loadGameScreen(){
             
 
             changeScreen("game-interface");
-            updateGameScreens();
             initGameScreens();
+            updateGameScreens();
         }
         else if(result.isDenied){
             deleteGame(document.querySelector("#select-team").value, savedGames);

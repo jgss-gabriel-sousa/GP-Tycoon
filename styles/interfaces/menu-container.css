@@ -1,16 +1,25 @@
 @import url("./menus/team.css");
 @import url("./menus/car-development.css");
 @import url("./menus/standings.css");
+@import url("./menus/extra-menus.css");
 
 #menu-container {
-    display: flex;
-    width: calc(100% - 2em);
-    margin: 0 1em;
-    height: 100%;
+    display: block;
+    width: 100%;
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
 }
 
 .game-menu {
     display: none;
-    margin: 5px;
     width: 100%;
+    gap: 18px;
+    align-items: start;
+}
+
+.game-menu.is-active {
+    display: grid;
 }

@@ -53,29 +53,28 @@
 
 
 .bars-table {
-    display: flex;
-    justify-content: center;
+    width: 100%;
     border-spacing: 0;
     border-collapse: collapse;
     font-size: 12px;
-    margin: 5px 0;
+    margin: 4px 0;
 }
 .bars-table tr {
-    height: 20px;
+    height: 26px;
 }
 .bars-table td {
-    padding: 0;
+    padding: 3px 6px;
     text-align: start;
 }
 .bars-table td:nth-child(1) {
-    padding: 0 5px;
-    padding-right: 2px;
-    text-align: center;
+    padding: 3px 8px;
+    text-align: end;
+    font-weight: 700;
 }
 .bars-table td:nth-child(2) {
     font-size: 12px;
-    padding: 0 5px;
-    padding-left: 2px;
+    padding: 3px 8px;
+    font-weight: 700;
 }
 .no-border {
     border: 0 !important;
@@ -83,20 +82,11 @@
 
 
 @media (max-width: 1200px) {
-    p {
-        font-size: 8px;
-    }
     .progress-bar {
         font-size: 10px;
     }
     .progress-bar-background {
-        width: 40px;
-    }
-    .progress-bar span {
-        padding: 0px 20px;
-    }
-    #engineering th, #development th {
-        font-size: 10px;
+        width: 90px;
     }
 }
 

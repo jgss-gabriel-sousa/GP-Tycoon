@@ -1,44 +1,295 @@
+/* Progress Bar with Non-Clipping Centered Overlay */
+.progress-bar-background {
+    position: relative;
+    width: 120px;
+    height: 19px;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.88);
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
 
 .progress-bar {
-    width: 50%;
     height: 100%;
     background-color: var(--border);
-    justify-content: center;    
-    text-align: center;
-    font-size: 12px;
-    color: white;
-    white-space: nowrap;
-    text-shadow: 1px 0 0 black, -1px 0 0 black, 0 1px 0 black, 0 -1px 0 black, 1px 1px black, -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black;
+    border-radius: 999px;
+    transition: width 0.25s ease;
 }
-.progress-bar-background {
-    width: 80px;
-    height: 18px;
-    border: 1px solid black;
-    background-color: #f0f0f0;
+
+.progress-bar-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
     justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
 }
+
+/* Legacy span inside progress-bar fallback */
 .progress-bar span {
     display: flex;
-    padding: 0px 40px;
+    padding: 0 8px;
     justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
 }
 
 .icon {
-    width: 24px;
-    height: 24px;
-    filter: drop-shadow(1px 1px #222);
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
-.navbar-icon {  
-    width: 32px;
-    height: 32px;
-    filter: drop-shadow(1px 1px #222);
+.navbar-icon {
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
 .country-flag {
-    width: 27px;
-    height: 18px;
+    width: 24px;
+    height: 16px;
+    object-fit: cover;
     vertical-align: middle;
-    border: 1px solid #222 !important;
-    border-radius: 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.45) !important;
+    border-radius: 3px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Reusable Modern UI Cards & Layouts */
+.ui-card {
+    background-color: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.ui-card-header h1,
+.ui-card > h1 {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    margin: 0;
+}
+
+.card-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.card-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 14px 14px;
+    margin-top: auto;
+}
+
+/* Modern Table System */
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.modern-table th,
+.modern-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    text-align: start;
+    vertical-align: middle;
+}
+
+.modern-table th {
+    font-weight: 700;
+    opacity: 0.92;
+}
+
+.modern-table tr:last-child th,
+.modern-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Stat Table (Label + Progress Bar) */
+.bars-table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+.bars-table tbody {
+    width: 100%;
+}
+
+.bars-table tr {
+    height: 26px;
+}
+
+.bars-table td.stat-row-label,
+.bars-table td:first-child {
+    padding: 3px 8px;
+    text-align: end;
+    font-weight: 700;
+    white-space: nowrap;
+    width: 45%;
+}
+
+.bars-table td.stat-row-value,
+.bars-table td:nth-child(2) {
+    padding: 3px 8px;
+    text-align: start;
+    font-weight: 700;
+    width: 55%;
+}
+
+/* Metric Boxes */
+.stat-boxes-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.stat-metric-box {
+    background: rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.stat-metric-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.stat-metric-box h2 {
+    font-size: 17px;
+}
+
+/* Slider Component Group */
+.slider-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.slider-control-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.slider-control-label {
+    font-weight: 600;
+}
+
+.slider-control-value {
+    font-weight: 800;
+    font-family: "F1", sans-serif;
+    font-size: 12px;
+}
+
+/* Action Buttons & Badges */
+.btn-primary-action {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background-color: var(--border);
+    color: var(--titles);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+}
+
+.btn-primary-action img {
+    width: 18px;
+    height: 18px;
+    filter: invert(100%);
+}
+
+.btn-primary-action:hover {
+    background-color: var(--border) !important;
+    filter: brightness(1.18);
+    color: var(--titles) !important;
+}
+
+.btn-action-sm {
+    padding: 5px 12px;
+    background-color: var(--border);
+    color: var(--titles);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    margin: 0;
+}
+
+.btn-action-sm:hover {
+    background-color: var(--border) !important;
+    color: var(--titles) !important;
+    filter: brightness(1.18);
+}
+
+.badge-pill,
+.badge-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    font-size: 12px;
+    text-transform: uppercase;
+    margin: 4px 0 2px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    text-align: start;
+}
+
+.empty-state {
+    text-align: center;
+    opacity: 0.75;
+    font-style: italic;
+    padding: 12px;
 }

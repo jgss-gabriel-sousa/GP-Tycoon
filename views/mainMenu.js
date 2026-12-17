@@ -159,30 +159,8 @@ export function genEngHTML(){
 
 export function genTeamMainMenu(){
     game.championship["CreateStandings"] = CreateStandings;
-    //genEngHTML();
 
     while(game.news.length > 99){
         game.news.pop();
-    }
-    let newNews = 0;
-    game.news.forEach(e => {
-        if(!e.viewed)
-            newNews++;
-    });
-    //document.querySelector("#btn-news span").innerHTML = newNews;
-
-    if(newNews == 0){
-        //document.querySelector("#btn-news span").classList.add("no-news");
-    }
-    else{
-        //document.querySelector("#btn-news span").classList.remove("no-news");
-    }
-
-    for(let i = 0; i < document.querySelectorAll(".slider").length; i++){
-        const el = document.querySelectorAll(".slider")[i];
-        
-        el.addEventListener("input", () => {
-            UpdateDataInfo(el.id);
-        });
     }
 };

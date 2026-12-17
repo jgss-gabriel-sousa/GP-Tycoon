@@ -1,174 +1,116 @@
-#car {
-    border: 2px solid var(--border);
-    text-align: center;
-    display: flex;
-    height: fit-content;
-    flex-direction: row;
-    justify-content: flex-start;
-    width: fit-content;
-}
-#car > div{
-    background-color: var(--bg);
-}
-#car > div:nth-child(n+2){
-    border-left: 2px solid var(--border);
-}
-#car > div > table {
-    border-spacing: 0px;
-    margin: 5px 0px;
-}
-#engine h2{
-    margin: 5px;
-    font-size: 12px;
-}
-
-#engineering > div {
-    min-width: fit-content;
-}
-
-#engineering {
-    text-align: center;
-    border: 2px solid var(--border);
-    background-color: var(--bg);
-    height: fit-content;
-}
-#engineering table,
-#development table {
-    border-spacing: 0;
-    border-collapse: collapse;
-    font-size: 12px;
-}
-#engineering th,
-#development th {
-    padding-right: 5px;
-    background-color: var(--border);
-    color: var(--titles);
-    text-align: end;
-    height: 20px;
-    padding: 0px 5px;
-}
-#development th {
-    padding: 4px;
-}
-#engineers-name td:first-child {
-    text-align: end;
-}
-#engineers-name button {
-    margin: 0;
-}
-#new-car {
+#menu-car-development {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
     width: 100%;
-    margin-bottom: 10px;
-}
-#new-car th{
-    font-family: "F1";
-    text-align: center;
-    font-size: 14px;
-    padding: 5px 0px;
-}
-#new-car tr:nth-child(2) > td {
-    padding-top: 5px;
-}
-#new-car td{
-    padding: 0px;
-}
-#new-car td:first-child{
-    text-align: end;
-    padding-right: 5px;
-}
-#new-car > tbody > tr:nth-child(7) > td:nth-child(2) {
-    max-width: 100px;
 }
 
-#dev-pts td:first-child {
-    text-align: end;
-    width: 50%;
-}
-#dev-pts {
-    display: flex;
-    flex-direction: row;
-    border: 0px solid var(--border);
-    border-top: 2px solid var(--border);
-    justify-content: center;
-}
-#dev-pts div {
+#car-dev-left-col {
     display: flex;
     flex-direction: column;
-    width: 50%;
-}
-#dev-pts > div:first-child {
-    border-right: 2px solid var(--border);
-}
-#dev-pts h1 {
-    font-size: 12px;
-    background-color: transparent;
-    color: var(--text);
-}
-#dev-pts h2 {
-    padding: 5px 0;
-}
-#dev-focus td,
-#dev-focus td {
-    text-align: start;
-}
-#dev-focus td:first-child {
+    gap: 16px;
     width: 100%;
-}
-#dev-focus td {
-    min-width: 45px;
-    text-align: center;
 }
 
-#development {
-    text-align: center;
-    white-space: nowrap;
-    background-color: var(--border);
-    height: fit-content;
-}
-#development div {
-    border: 2px solid var(--border);
-    background-color: var(--bg);
-}
-#development table {
+#car {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
     width: 100%;
-    padding: 5px;
 }
-#development td:nth-child(2) {
-    min-width: 40px;
+
+.engine-badge-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2px;
 }
-#development th {
+
+#new-car-container {
+    width: 100%;
+}
+
+.new-car-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.next-engine-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.14);
     text-align: center;
-    font-size: 12px;
+    height: 100%;
 }
-#development .total-investments {
+
+.next-engine-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.dev-section-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dev-summary-table {
+    margin-top: 4px;
+    background: rgba(0, 0, 0, 0.07);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.dev-summary-table th,
+.dev-summary-table td {
+    padding: 8px 12px;
+}
+
+.dev-summary-table td {
     text-align: end;
-}
-#development td:nth-child(1) {
-    padding: 4px 2px;
+    font-family: "F1", sans-serif;
+    font-size: 12px;
 }
 
 .btn-eng-name {
     width: 100%;
-	padding: 5px;
-	margin: 0;
-	background-color: transparent;
+    padding: 7px 10px;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.08);
     cursor: pointer;
-    box-shadow: 0px 0px transparent;
-    border: 1px solid transparent;
-    font-size: 10px;
-    font-weight: bold;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    font-size: 12px;
+    font-weight: 700;
     color: var(--text);
-	border-radius: 0;
-    max-width: 100px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
+
 .btn-eng-name:hover {
-    background-color: var(--border);
-    border: 1px solid var(--text);
-    filter: drop-shadow(0px 0px 1px var(--text));
-    color: var(--titles);
+    background-color: var(--border) !important;
+    color: var(--titles) !important;
     cursor: pointer;
 }
 
-#engineers-name > tbody > tr:nth-child(7) > td > div {
-    width: 98%;
+@media (max-width: 1150px) {
+    #menu-car-development {
+        grid-template-columns: 1fr;
+    }
+    #car {
+        grid-template-columns: 1fr;
+    }
+    .new-car-grid {
+        grid-template-columns: 1fr;
+    }
 }

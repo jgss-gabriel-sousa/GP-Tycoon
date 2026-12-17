@@ -101,7 +101,6 @@ function contractEmployees(){
     }).then((result) => {
         if(result.isConfirmed){
             team.employees += Number(document.querySelector("#slider-contract-employees").value);
-            document.querySelector("#engineers-name > tbody > tr:nth-child(6) > td > button").innerHTML = team.employees;
         }else if(result.isDenied){
             viewEmployees(game.team);
         }
@@ -138,7 +137,6 @@ function dismissEmployees(){
     }).then((result) => {
         if(result.isConfirmed){
             team.employees -= Number(document.querySelector("#slider-contract-employees").value);
-            document.querySelector("#engineers-name > tbody > tr:nth-child(6) > td > button").innerHTML = team.employees;
 
         }else if(result.isDenied){
             viewEmployees(game.team);
@@ -173,7 +171,7 @@ function expandFactory(){
             team.financialReport["Constructions"] -= team.factories*50000;
             team.factories++;
 
-            document.querySelector("#money").innerHTML = `<p><img class="icon" src="img/money_icon.png" alt="Money Icon"> ${NumberF(team.cash * 1000,"ext",0)}</p>`;
+            document.querySelector("#money").innerHTML = `<p><img class="icon" src="img/ui/money.png" alt="Money Icon"> ${NumberF(team.cash * 1000,"ext",0)}</p>`;
         
         }else if(result.isDenied){
             viewEmployees(game.team);
@@ -201,11 +199,10 @@ function reduceFactory(){
         if(result.isConfirmed){
             if(team.employees > ((team.factories-1)*250)){
                 team.employees = ((team.factories-1)*250);
-                document.querySelector("#engineers-name > tbody > tr:nth-child(6) > td > button").innerHTML = team.employees;
             }
             
             team.cash += team.factories*10000;
-            document.querySelector("#money").innerHTML = `<p><img class="icon" src="img/money_icon.png" alt="Money Icon"> ${NumberF(team.cash * 1000,"ext",0)}</p>`;
+            document.querySelector("#money").innerHTML = `<p><img class="icon" src="img/ui/money.png" alt="Money Icon"> ${NumberF(team.cash * 1000,"ext",0)}</p>`;
             
             team.factories--;
             

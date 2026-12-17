@@ -1,240 +1,251 @@
 import { game } from "../../scripts/game.js";
 import { NumberF } from "../../scripts/utils.js";
+import { UpdateDataInfo } from "../../scripts/ui.js";
+import { createStatBarRow, createSliderControl } from "../components/uiComponents.js";
 
-export function initMenuCarDevelopment(){
-    document.querySelector("#menu-container").innerHTML += `
+export function initMenuCarDevelopment() {
+    const container = document.querySelector("#menu-container");
+    if (!container) return;
+
+    container.insertAdjacentHTML("beforeend", `
     <div class="game-menu" id="menu-car-development">
-        <div id="car" class="bars-table">
-            <div id="car-info"></div>
-            <div id="chassis"></div>
-            <div id="engine"></div>
+        <div id="car-dev-left-col">
+            <div id="car">
+                <section id="car-info" class="ui-card"></section>
+                <section id="chassis" class="ui-card"></section>
+                <section id="engine" class="ui-card"></section>
+            </div>
+            <section id="new-car-container" class="ui-card"></section>
         </div>
-        <div id="engineering" class="bars-table"></div>
-        <div id="development" class="bars-table"></div>
+        <section id="development" class="ui-card"></section>
     </div>
-    `
+    `);
 }
 
-
-export function updateMenuCarDevelopment(){
-    genDevelopmentHTML();
+export function updateMenuCarDevelopment() {
     genCarHTML();
+    genNewCarHTML();
+    genDevelopmentHTML();
+    bindDevelopmentSliders();
 }
 
-
-function genCarHTML(){
+function genCarHTML() {
     const elCarInfo = document.querySelector("#car-info");
     const elChassis = document.querySelector("#chassis");
     const elEngine = document.querySelector("#engine");
-    let html = "";
+    if (!elCarInfo || !elChassis || !elEngine) return;
 
     const team = game.teams[game.team];
+    if (!team) return;
     const car = team.car;
+    const engine = game.engines[team.engine];
 
-    html = `
-    <table>
-        <h1>Carro</h1>
-        
-        <tr>
-            <td>Curvas:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar" style="width:${Math.round(car.corners)}%;"><span>${Math.round(car.corners)}%</span></div>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td>Retas:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar" style="width:${Math.round(car.straights)}%;"><span>${Math.round(car.straights)}%</span></div>
-                </div>
-            </td>
-        </tr>
-        <tr><td><span>&shy;</span></td></tr>
-        <tr>
-            <td>Confiabilidade:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar"style="width:${Math.round(car.reliability)}%;"><span>${Math.round(car.reliability)}%</span></div>
-                </div>
-            </td>
-        </tr>
-    </table>
-    `
-    elCarInfo.innerHTML = html;
+    elCarInfo.innerHTML = `
+        <header class="ui-card-header"><h1>Desempenho Geral</h1></header>
+        <div class="card-body">
+            <table class="bars-table">
+                <tbody>
+                    ${createStatBarRow("Curvas:", car.corners)}
+                    ${createStatBarRow("Retas:", car.straights)}
+                    ${createStatBarRow("Confiabilidade:", car.reliability)}
+                </tbody>
+            </table>
+        </div>
+    `;
 
-    html = `
-    <h1>Chassis</h1>
-    <table>
-        <tr>
-            <td>Aerodinâmica:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar" style="width:${Math.round(car.aerodynamic)}%;"><span>${Math.round(car.aerodynamic)}%</span></div>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td>Downforce:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar" style="width:${Math.round(car.downforce)}%;"><span>${Math.round(car.downforce)}%</span></div>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td>Peso:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar" style="width:${Math.round(car.weight)}%;"><span>${Math.round(car.weight)}%</span></div>
-                </div>
-            </td>
-        </tr>
-        <tr><td><span>&shy;</span></td></tr>
-        <tr>
-            <td>Confiabilidade:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar"style="width:${Math.round(car.chassisReliability)}%;"><span>${Math.round(car.chassisReliability)}%</span></div>
-                </div>
-            </td>
-        </tr>
-    </table>
-    `
-    elChassis.innerHTML = html;
-    
-    const engine = game.engines[game.teams[game.team].engine];
-    html = `
-    <h1>Motor</h1>
-    <table>
-        <h2>${game.teams[game.team].engine}</h2>
-        <tr>
-            <td>Potência:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar" style="width:${Math.round(engine.power)}%;"><span>${Math.round(engine.power)}%</span></div>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td>Dirigibilidade:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar" style="width:${Math.round(engine.drivability)}%;"><span>${Math.round(engine.drivability)}%</span></div>
-                </div>
-            </td>
-        </tr>
-        <tr><td><span>&shy;</span></td></tr>
-        <tr>
-            <td>Confiabilidade:</td>
-            <td>
-                <div class="progress-bar-background">
-                    <div class="progress-bar"style="width:${Math.round(engine.reliability)}%;"><span>${Math.round(engine.reliability)}%</span></div>
-                </div>
-            </td>
-        </tr>
-    </table>
-    `
-    elEngine.innerHTML = html;
+    elChassis.innerHTML = `
+        <header class="ui-card-header"><h1>Chassis</h1></header>
+        <div class="card-body">
+            <table class="bars-table">
+                <tbody>
+                    ${createStatBarRow("Aerodinâmica:", car.aerodynamic)}
+                    ${createStatBarRow("Downforce:", car.downforce)}
+                    ${createStatBarRow("Peso:", car.weight)}
+                    ${createStatBarRow("Confiabilidade:", car.chassisReliability)}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    elEngine.innerHTML = `
+        <header class="ui-card-header"><h1>Motor</h1></header>
+        <div class="card-body">
+            <div class="engine-badge-header">
+                <span class="badge-pill">${team.engine}</span>
+            </div>
+            <table class="bars-table">
+                <tbody>
+                    ${createStatBarRow("Potência:", engine.power)}
+                    ${createStatBarRow("Dirigibilidade:", engine.drivability)}
+                    ${createStatBarRow("Confiabilidade:", engine.reliability)}
+                </tbody>
+            </table>
+        </div>
+    `;
 }
 
-
-function genDevelopmentHTML(){
-    const el = document.querySelector("#development");
-    let html = "";
+function genNewCarHTML() {
+    const el = document.querySelector("#new-car-container");
+    if (!el) return;
 
     const team = game.teams[game.team];
-    const eng = game.engineers;
+    if (!team) return;
+    const newCar = team.newCar;
 
-    html = `
-    <div>
-        <h1>Desenvolvimento</h1>
-        <table>
-            <tr><th colspan="2">Foco de Desenvolvimento</th></tr>
-            <tr>
-                <td colspan="2">Temporada Atual</td>
-            </tr>
-            <tr class="slidercontainer">
-                <td><input id="slider-dev-focus-actual-season" class="slider" type="range" min="30" value="${team.devFocusActualSeason}" step="5" max="70"></td>
-                <td id="dev-focus-actual">${team.devFocusActualSeason}%</td>
-            </tr>
+    let engineContractHTML = "";
+    if ((team.engineContract >= 1 || team.newEngine) && team.newEngine) {
+        engineContractHTML = `<span class="badge-value">${team.newEngine} (${team.newEngineContract} ${team.newEngineContract > 1 ? "Anos" : "Ano"})</span>`;
+    } else if (team.engineContract >= 1) {
+        engineContractHTML = `<span class="badge-value">${team.engine} (${team.engineContract} ${team.engineContract > 1 ? "Anos" : "Ano"})</span>`;
+    } else if (team.engineContract < 0) {
+        engineContractHTML = `<span class="badge-value">${team.engine} (Equipe de Fábrica)</span>`;
+    } else {
+        engineContractHTML = `<button type="button" class="select-engine btn-action-sm">Negociar Motor</button>`;
+    }
 
-            <tr>
-                <td colspan="2">Próxima Temporada</td>
-            </tr>
-            <tr class="slidercontainer">
-                <td><input id="slider-dev-focus-next-season" class="slider" type="range" min="30" value="${team.devFocusNextSeason}" step="5" max="70"></td>
-                <td id="dev-focus-next">${team.devFocusNextSeason}%</td>
-            </tr>
-        </table>
+    el.innerHTML = `
+        <header class="ui-card-header"><h1>Projeto do Carro (${game.year + 1})</h1></header>
+        <div class="card-body new-car-grid">
+            <table id="new-car" class="bars-table">
+                <tbody>
+                    ${createStatBarRow("Aerodinâmica:", newCar.aerodynamic)}
+                    ${createStatBarRow("Downforce:", newCar.downforce)}
+                    ${createStatBarRow("Peso:", newCar.weight)}
+                    ${createStatBarRow("Confiabilidade:", newCar.chassisReliability)}
+                </tbody>
+            </table>
+            <div class="next-engine-box">
+                <span class="next-engine-label">Fornecedor de Motor (${game.year + 1})</span>
+                <div class="next-engine-action">${engineContractHTML}</div>
+            </div>
+        </div>
+    `;
+}
 
-        <table id="investments">
-            <tr><th colspan="2">Investimentos</th></tr>
-            <tr>
-                <td colspan="2">Aerodinâmica</td>
-            </tr>
-            <tr class="slidercontainer">
-                <td><input id="slider-investment-aerodynamics" class="slider" type="range" min="500" value="${team.investments.aerodynamics}" step="250" max="5000"></td>
-                <td id="investment-aerodynamics">${NumberF(team.investments.aerodynamics *1000,"ext-short",0)}</td>
-            </tr>
+function genDevelopmentHTML() {
+    const el = document.querySelector("#development");
+    if (!el) return;
 
-            <tr>
-                <td colspan="2">Downforce</td>
-            </tr>
-            <tr class="slidercontainer">
-                <td><input id="slider-investment-downforce" class="slider" type="range" min="500" value="${team.investments.downforce}" step="250" max="5000"></td>
-                <td id="investment-downforce">${NumberF(team.investments.downforce *1000,"ext-short",0)}</td>
-            </tr>
+    const team = game.teams[game.team];
+    if (!team) return;
 
-            <tr>
-                <td colspan="2">Peso</td>
-            </tr>
-            <tr class="slidercontainer">
-                <td><input id="slider-investment-weight" class="slider" type="range" min="500" value="${team.investments.weight}" step="250" max="5000"></td>
-                <td id="investment-weight">${NumberF(team.investments.weight *1000,"ext-short",0)}</td>
-            </tr>
+    const nextRaceCost = (team.investments.aerodynamics + team.investments.downforce + team.investments.weight + team.investments.reliability) * 1000;
 
-            <tr>
-                <td colspan="2">Confiabilidade</td>
-            </tr>
-            <tr class="slidercontainer">
-                <td><input id="slider-investment-reliability" class="slider" type="range" min="500" value="${team.investments.reliability}" step="250" max="5000"></td>
-                <td id="investment-reliability">${NumberF(team.investments.reliability *1000,"ext-short",0)}</td>
-            </tr>
-            <tr>
-                <td class="total-investments">Próxima Corrida: </td>
-                <th id="race-total-investment">${NumberF((team.investments.aerodynamics+team.investments.downforce+team.investments.weight+team.investments.reliability) *1000,"ext-short",0)}</th>
-            </tr>
-            <tr>
-                <th class="total-investments">Total de Gastos da Temporada: </th>
-                <th id="total-investment">${NumberF(team.totalInvestments *1000,"ext-short",0)}</th>
-            </tr>
-            `
-    
-    if(game.championship.budgetCap > 0){
+    let budgetCapRowsHTML = "";
+    if (game.championship.budgetCap > 0) {
         const totalRaces = game.championship.tracks.length;
         const pastRaces = game.championship.actualRound - 1;
-        const budgetPrediction = (team.totalInvestments/pastRaces)*totalRaces;
+        const rawPrediction = pastRaces > 0 ? (team.totalInvestments / pastRaces) * totalRaces : 0;
+        const safePrediction = Number.isFinite(rawPrediction) ? Math.round(rawPrediction) : 0;
 
-        html += `
+        budgetCapRowsHTML = `
             <tr>
-                <th class="total-investments">Previsão de Total de Gastos: </th>
-                <th id="budget-prediction">${NumberF((budgetPrediction == null ?? budgetPrediction | 0) *1000,"ext-short",0)}</th>
+                <th class="total-investments">Previsão de Gastos:</th>
+                <td id="budget-prediction"><strong>${NumberF(safePrediction * 1000, "ext-short", 0)}</strong></td>
             </tr>
             <tr>
-                <th class="total-investments">Restante para o Teto: </th>
-                <th id="budget-remaining">${NumberF((game.championship.budgetCap-team.totalInvestments) *1000,"ext-short",0)}</th>
+                <th class="total-investments">Restante para o Teto:</th>
+                <td id="budget-remaining"><strong>${NumberF((game.championship.budgetCap - team.totalInvestments) * 1000, "ext-short", 0)}</strong></td>
             </tr>
             <tr>
-                <th class="total-investments">Teto de Gastos: </th>
-                <th id="budget-cap">${NumberF(game.championship.budgetCap *1000,"ext-short",0)}</th>
+                <th class="total-investments">Teto de Gastos:</th>
+                <td id="budget-cap"><strong>${NumberF(game.championship.budgetCap * 1000, "ext-short", 0)}</strong></td>
             </tr>
-            `
+        `;
     }
-        
-    html += `
-        </table>
-    </div>`;
-    el.innerHTML = html;
+
+    el.innerHTML = `
+        <header class="ui-card-header"><h1>Foco & Investimentos de P&D</h1></header>
+        <div class="card-body">
+            <div class="dev-section-block">
+                <h2 class="section-subtitle">Foco de Desenvolvimento</h2>
+                ${createSliderControl({
+                    id: "slider-dev-focus-actual-season",
+                    label: "Temporada Atual",
+                    min: 30,
+                    max: 70,
+                    step: 5,
+                    value: team.devFocusActualSeason,
+                    valueId: "dev-focus-actual",
+                    formattedValue: `${team.devFocusActualSeason}%`
+                })}
+                ${createSliderControl({
+                    id: "slider-dev-focus-next-season",
+                    label: "Próxima Temporada",
+                    min: 30,
+                    max: 70,
+                    step: 5,
+                    value: team.devFocusNextSeason,
+                    valueId: "dev-focus-next",
+                    formattedValue: `${team.devFocusNextSeason}%`
+                })}
+            </div>
+
+            <div class="dev-section-block" id="investments">
+                <h2 class="section-subtitle">Investimentos por Corrida</h2>
+                ${createSliderControl({
+                    id: "slider-investment-aerodynamics",
+                    label: "Aerodinâmica",
+                    min: 500,
+                    max: 5000,
+                    step: 250,
+                    value: team.investments.aerodynamics,
+                    valueId: "investment-aerodynamics",
+                    formattedValue: NumberF(team.investments.aerodynamics * 1000, "ext-short", 0)
+                })}
+                ${createSliderControl({
+                    id: "slider-investment-downforce",
+                    label: "Downforce",
+                    min: 500,
+                    max: 5000,
+                    step: 250,
+                    value: team.investments.downforce,
+                    valueId: "investment-downforce",
+                    formattedValue: NumberF(team.investments.downforce * 1000, "ext-short", 0)
+                })}
+                ${createSliderControl({
+                    id: "slider-investment-weight",
+                    label: "Redução de Peso",
+                    min: 500,
+                    max: 5000,
+                    step: 250,
+                    value: team.investments.weight,
+                    valueId: "investment-weight",
+                    formattedValue: NumberF(team.investments.weight * 1000, "ext-short", 0)
+                })}
+                ${createSliderControl({
+                    id: "slider-investment-reliability",
+                    label: "Confiabilidade",
+                    min: 500,
+                    max: 5000,
+                    step: 250,
+                    value: team.investments.reliability,
+                    valueId: "investment-reliability",
+                    formattedValue: NumberF(team.investments.reliability * 1000, "ext-short", 0)
+                })}
+            </div>
+
+            <table class="modern-table dev-summary-table">
+                <tbody>
+                    <tr>
+                        <th class="total-investments">Custo na Próxima Corrida:</th>
+                        <td id="race-total-investment"><strong>${NumberF(nextRaceCost, "ext-short", 0)}</strong></td>
+                    </tr>
+                    <tr>
+                        <th class="total-investments">Gasto Acumulado no Ano:</th>
+                        <td id="total-investment"><strong>${NumberF(team.totalInvestments * 1000, "ext-short", 0)}</strong></td>
+                    </tr>
+                    ${budgetCapRowsHTML}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function bindDevelopmentSliders() {
+    document.querySelectorAll("#menu-car-development .slider").forEach(slider => {
+        slider.addEventListener("input", () => {
+            UpdateDataInfo(slider.id);
+        });
+    });
 }
